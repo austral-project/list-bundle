@@ -35,25 +35,25 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class ListMapper extends MapperElement
 {
 
-  const SIZE_AUTO = 'auto';
-  const SIZE_COL_1 = 'col--1';
-  const SIZE_COL_2 = 'col--2';
-  const SIZE_COL_3 = 'col--3';
-  const SIZE_COL_4 = 'col--4';
-  const SIZE_COL_5 = 'col--5';
-  const SIZE_COL_6 = 'col--6';
-  const SIZE_COL_7 = 'col--7';
-  const SIZE_COL_8 = 'col--8';
-  const SIZE_COL_9 = 'col--9';
-  const SIZE_COL_10 = 'col--10';
-  const SIZE_COL_11 = 'col--11';
-  const SIZE_COL_12 = 'col--12';
+  const string SIZE_AUTO = 'auto';
+  const string SIZE_COL_1 = 'col--1';
+  const string SIZE_COL_2 = 'col--2';
+  const string SIZE_COL_3 = 'col--3';
+  const string SIZE_COL_4 = 'col--4';
+  const string SIZE_COL_5 = 'col--5';
+  const string SIZE_COL_6 = 'col--6';
+  const string SIZE_COL_7 = 'col--7';
+  const string SIZE_COL_8 = 'col--8';
+  const string SIZE_COL_9 = 'col--9';
+  const string SIZE_COL_10 = 'col--10';
+  const string SIZE_COL_11 = 'col--11';
+  const string SIZE_COL_12 = 'col--12';
 
-  const COL_ALIGN_LEFT = "col--align-left";
-  const COL_ALIGN_CENTER = "col--align-center";
-  const COL_ALIGN_RIGHT = "col--align-right";
+  const string COL_ALIGN_LEFT = "col--align-left";
+  const string COL_ALIGN_CENTER = "col--align-center";
+  const string COL_ALIGN_RIGHT = "col--align-right";
 
-  const PAGINATION_DEFAULT = "default";
+  const string PAGINATION_DEFAULT = "default";
   # Not implement
   #const PAGINATION_SCROLL = "scroll";
 

@@ -22,7 +22,7 @@ use Symfony\Contracts\EventDispatcher\Event;
  */
 class ListEvent extends Event
 {
-  const EVENT_AUSTRAL_LIST_FILTER = "austral.event.list.filter";
+  const string EVENT_AUSTRAL_LIST_FILTER = "austral.event.list.filter";
 
   /**
    * @var string
