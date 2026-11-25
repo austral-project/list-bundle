@@ -17,13 +17,110 @@ All `austral/*` packages must be upgraded to `^4.0` at the same time.
 
 ## Breaking changes
 
-<!--
-For each break: what changes, why, and a before / after example.
+list-bundle 4.0 only describes a list and builds its view contract. It no longer loads the items, and it no
+longer knows sections, titles, filters or modules: admin-bundle handles them (see its UPGRADE-4.0).
 
-### Annotations replaced by attributes
+### The list mapper is created by a factory
+
+The service `austral.list.mapper` (shared, with a state) is removed.
 
 Before:
-    /** @Austral\Field(...) */
+
+```php
+$listMapper = $container->get('austral.list.mapper');
+```
+
 After:
-    #[Austral\Field(...)]
--->
+
+```php
+$listMapper = $container->get('austral.list.mapper_factory')->create('articles', ['translation_domain' => 'austral'], function (ListMapper $mapper): void {
+    // columns and actions
+});
+$view = $container->get('austral.list.view_builder')->build($listMapper, $items, $pagination);
+```
+
+### Columns
+
+| 3.1 | 4.0 |
+|---|---|
+| `Column\Value($fieldname, $entitled, $options)` | `new ValueColumn($name, ['label' => $entitled] + $options)` |
+| `Column\Date($fieldname, $entitled, $format)` | `new DateColumn($name, ['label' => $entitled, 'date_format' => $format])` |
+| `Column\Image($fieldname, $entitled, $options, $defaultTemplate)` | `new ImageColumn($name, ['default_template' => $defaultTemplate, 'getter' => fn ($item) => $imageUrl])`: the value is the URL of the image |
+| `Column\Template($fieldname, $entitled, $templateName)` | `new TemplateColumn($name, ['label' => $entitled, 'template' => $templateName])`, the template gets `item` (was `object`) |
+| `Column\Choices($fieldname, $entitled, $choices, $path, $isGranted)` | `new ChoicesColumn($name, ['choices' => $choices, 'url' => fn ($item, $value) => ..., 'granted' => $isGranted])` |
+| `Column\SwitchValue($fieldname, $entitled, $heads, $tails, $path, $isGranted)` | `new SwitchColumn($name, ['off_value' => $heads, 'on_value' => $tails, 'url' => fn ($item, $value) => ..., 'granted' => $isGranted])` |
+| `Column\Languages` | Removed from list-bundle (admin-bundle) |
+| `addColumn($column, $size, $align)` | `add($column)` with the options `size` and `align` |
+| option `language` | `translate_value` |
+| option `translateParameters` | `label_parameters` |
+| option `templatePath` | `template` |
+| option `id` | Removed: the cell id is `{list}-{column}-{key}` |
+| `getter` closure bound to the column (`$this`) | `getter` called with the item, not bound |
+| `withLanguage()`, `getValue()`, `setValue()`, `attrString()` | Removed: a column holds no value, the theme renders the attributes |
+
+Choices: the key `entitled` of a choice is renamed `label`; `styles` is renamed `style`.
+
+Align: `ListMapper::COL_ALIGN_RIGHT` (`col--align-right`) becomes `'align' => 'right'` (still rendered as the
+class `col--align-right`). The constants `ListMapper::SIZE_*` are removed: give the class (`'size' => 'col--6'`).
+
+SwitchColumn: `heads` / `tails` become `off_value` / `on_value`, the option `viewEntitled` becomes
+`show_label`, `switch-options` becomes the options `title`, `summary`, `pictos`, `button_colors` and
+`background_colors` with the keys `on` / `off` (were `enabled` / `disabled`).
+
+### URLs are closures
+
+Paths with placeholders (`__id__`, `__fieldname__`, `__value__`, `__language__`...) replaced from the getters of
+the object are removed, with the `"NONE"` fallback.
+
+Before:
+
+```php
+new Column\SwitchValue('isEnabled', null, 0, 1, $module->generateUrl('change'), $module->isGranted('edit'));
+```
+
+After:
+
+```php
+new SwitchColumn('isEnabled', [
+    'url' => fn (Page $page, int $value): string => $module->generateUrl('change', ['id' => $page->getId(), 'fieldname' => 'isEnabled', 'value' => $value]),
+    'granted' => $module->isGranted('edit'),
+]);
+```
+
+### Actions
+
+| 3.1 | 4.0 |
+|---|---|
+| `Column\Action($keyname, $entitled, $path, $picto, $options)` | `new Action($name, ['label' => $entitled, 'url' => ..., 'picto' => $picto] + $options)` |
+| `Column\Actions` | `ActionGroup`, with `add()` |
+| `ListMapper::addColumnAction($action)` | `addRowAction($action, $position)` |
+| `ListMapper::addAction($action, $position)` | `addAction($action, $position)` (numeric sort) |
+| option `data-url` | `data_url` |
+| option `keyboard-shortcut` | `keyboard_shortcut` |
+| option `translateDomain` | `translation_domain` |
+| option `translateParameters` | `label_parameters` |
+| row action `edit`: the row becomes a link | `ListMapper::setRowUrl(fn ($item) => ...)` |
+| row action `delete`: `data-remove-element` added | `'attr' => fn ($item) => ['data-remove-element' => '#...']` |
+
+The keynames `edit` and `delete` have no special behaviour anymore.
+
+### Sections, titles, data and filters
+
+Removed from list-bundle: `Section`, `Row`, `MapperElement`, `ListMapper::getSection()`, `setTitle()`,
+`setSubTitle()`, `setMapperType()`, `setMaxResult()`, `setNumPage()`, `buildDataHydrate()`, `childrenRow()`,
+`setSortableOptions()`, `DataHydrate*`, `ListEvent` (`austral.event.list.filter`), `ListSubscriber`,
+`FilterInterface`, `FilterMapperInterface`, `ModuleInterface`.
+
+| 3.1 | 4.0 |
+|---|---|
+| `setMapperType('list')` | `setLayout(ListMapper::LAYOUT_LIST)` |
+| `childrenRow(fn ($item) => ...)` | `children(fn ($item) => ...)` |
+| pagination of the section | `new Pagination($page, $perPage, $total, $url)` given to `ListViewBuilder::build()` |
+| `getNbPages()` | `Pagination::getNbPages()`, at least 1 |
+| sections, titles, queries, filters | admin-bundle |
+
+### Templates
+
+The view is no longer made of objects: `section.rows`, `row.columns`, `col.value`, `col.attrString`,
+`row.object` become the arrays of the view contract (`list.rows`, `row.cells`, `cell.value`, `cell.attr`,
+`row.item`), see the README. Attributes are escaped by the theme: do not print them with `|raw`.

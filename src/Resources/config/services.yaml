@@ -1,0 +1,20 @@
+services:
+
+##### Mapper factory
+  Austral\ListBundle\Mapper\ListMapperFactory:
+    arguments:
+      $dispatcher: '@event_dispatcher'
+
+  austral.list.mapper_factory:
+    alias: Austral\ListBundle\Mapper\ListMapperFactory
+    public: true
+
+##### View builder
+  Austral\ListBundle\View\ListViewBuilder:
+    arguments:
+      $dispatcher: '@event_dispatcher'
+      $propertyAccessor: '@?property_accessor'
+
+  austral.list.view_builder:
+    alias: Austral\ListBundle\View\ListViewBuilder
+    public: true

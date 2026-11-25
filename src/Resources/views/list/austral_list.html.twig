@@ -1,0 +1,14 @@
+{#
+ # This file is part of the Austral List Bundle package.
+ #
+ # (c) Austral <support@austral.dev>
+ #
+ # Austral list theme: {{ include('@AustralList/list/austral_list.html.twig', {list: view}) }}, view built by
+ # ListViewBuilder::build(). To change the markup, write a theme that extends this one and overrides some blocks
+ # (see blocks.html.twig), then include the theme instead of this one:
+ #
+ #   {% extends '@AustralList/list/austral_list.html.twig' %}
+ #   {% block austral_list_cell_switch %}...{% endblock %}
+ #}
+{% use '@AustralList/list/blocks.html.twig' %}
+{{- block('austral_list') -}}

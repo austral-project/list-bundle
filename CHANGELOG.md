@@ -6,13 +6,61 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+The bundle is rewritten for 4.0: it describes a list and builds its view contract; loading the items, the
+sections, the titles and the filters move to the code that uses the list (admin-bundle). See UPGRADE-4.0.
+
 ### Added
+
+- `ListMapperFactory` (`austral.list.mapper_factory`): creates a list mapper between the events
+  `ListEvents::CONFIGURE_BEFORE` and `ListEvents::CONFIGURE_AFTER`
+- `ListViewBuilder` (`austral.list.view_builder`): builds the view contract of a list from its mapper, its
+  items and an optional `Pagination`; `values()` gives the displayed values of an item for an export
+- `RowBuildEvent` (`ListEvents::ROW_BUILD`) to change the view of a row
+- `Pagination`: page, number of items per page and total, with the URL of each page
+- `ListMapper` options `layout` (`table` or `list`), `row_key`, `row_url`, `row_attr`, `row_class`,
+  `children`, `max_depth`, `empty_message`, `attr`
+- Column options `property_path`, `format`, `header_class`, `header_attr`, `template`, `template_vars`,
+  `visible`; `attr` accepts a closure of the item
+- Action options `granted` and `attr` accept a closure of the item; `ActionGroup` is hidden when none of its
+  actions is granted
+- Minimal Twig theme `@AustralList/list/austral_list.html.twig` (layouts table and list, children, actions,
+  pagination), to extend in the application theme
+- Tests (columns, actions, mapper, factory, pagination, view builder, theme, container)
 
 ### Changed
 
+- The list mapper is no longer a shared service: create one per list with the factory
+- Columns are renamed `ValueColumn`, `DateColumn`, `ImageColumn`, `TemplateColumn`, `ChoicesColumn`,
+  `SwitchColumn`; they take `(name, options)` and hold no value
+- `Actions` is renamed `ActionGroup`, the actions are in the `Austral\ListBundle\Action` namespace and take
+  `(name, options)`
+- URLs are given by closures instead of paths with `__placeholder__`
+- Actions are sorted numerically by position (`10` after `2`)
+- `SwitchValue` `heads` / `tails` become `off_value` / `on_value`
+- The items can be any object or array, `EntityInterface` is no longer required
+- Explicit services: no autowiring, no autoconfiguration, private services and public aliases
+- The sources are in `src/`
+
 ### Fixed
 
+- Attributes are escaped by the theme (`attrString()` printed them raw: XSS)
+- The sub-title of a section was replaced by the sub-title of the list (operator precedence)
+- Actions with a position of 10 or more were sorted before the position 2 (string sort)
+- The two actions of a switch had the same URL (`__value__` overwritten)
+- `Column::addAttr()` had no effect
+- Division by zero in the number of pages without a maximum of results
+- The attributes of the headers were never rendered
+
 ### Removed
+
+- `DataHydrate`, `DataHydrateORM`, `DataHydrateInterface`, `ListEvent` (`austral.event.list.filter`) and
+  `ListSubscriber`: the code that uses the list loads the items
+- `Section`, `Row`, `MapperElement`, titles, sub-titles, `mapperType`, sortable options: moved to admin-bundle
+- `FilterInterface`, `FilterMapperInterface`, `ModuleInterface`
+- The `Languages` column: moved to admin-bundle
+- The pagination type `scroll`, never implemented
+- The constants `SIZE_*` and `COL_ALIGN_*` of `ListMapper`
+- The dependencies on `austral/contracts`, `austral/entity-bundle`, `austral/tools-bundle` and `symfony/routing`
 
 ## [3.1.0] - 2022-09-17
 
