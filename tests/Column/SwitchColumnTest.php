@@ -88,7 +88,7 @@ final class SwitchColumnTest extends TestCase
       'background_colors' => ['off' => '#eee'],
     ]);
 
-    self::assertSame('--switch-button-color-enabled:#0f0;--switch-fond-color-disabled:#eee;', $column->buildVars(new Article(1), true, 'c')['style']);
+    self::assertSame('--form-toggle-indicator-color-checked: #0f0; --form-toggle-background-color: #eee;', $column->buildVars(new Article(1), true, 'c')['style']);
   }
 
   public function testAnUnknownColorKey(): void

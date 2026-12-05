@@ -65,7 +65,10 @@ class `col--align-right`). The constants `ListMapper::SIZE_*` are removed: give 
 
 SwitchColumn: `heads` / `tails` become `off_value` / `on_value`, the option `viewEntitled` becomes
 `show_label`, `switch-options` becomes the options `title`, `summary`, `pictos`, `button_colors` and
-`background_colors` with the keys `on` / `off` (were `enabled` / `disabled`).
+`background_colors` with the keys `on` / `off` (were `enabled` / `disabled`). The colors are given to the
+theme as the CSS variables of the toggle of design-bundle, as `SwitchField` of form-bundle: `button_colors` sets
+`--form-toggle-indicator-color` (`off`) and `--form-toggle-indicator-color-checked` (`on`), `background_colors`
+`--form-toggle-background-color[-checked]` (were `--switch-button-color-enabled`, `--switch-fond-color-disabled`...).
 
 ### URLs are closures
 
@@ -124,3 +127,7 @@ Removed from list-bundle: `Section`, `Row`, `MapperElement`, `ListMapper::getSec
 The view is no longer made of objects: `section.rows`, `row.columns`, `col.value`, `col.attrString`,
 `row.object` become the arrays of the view contract (`list.rows`, `row.cells`, `cell.value`, `cell.attr`,
 `row.item`), see the README. Attributes are escaped by the theme: do not print them with `|raw`.
+
+The bundle has no template (no namespace `@AustralList`): render the view with the list theme of design-bundle,
+`{{ include('@AustralDesign/list/austral-list.html.twig', {list: view}) }}` or `<twig:Austral:List list="{{ view }}"/>`;
+a theme of the application extends `@AustralDesign/list/austral-list.html.twig` and overrides its blocks.

@@ -11,8 +11,8 @@ List mapper for Austral
 > This bundle is part of [Austral](https://github.com/austral-project), a modular back office and CMS for Symfony.
 
 list-bundle describes a list of items with a fluent API (columns, row actions, global actions, children) and
-builds its **view contract**: plain arrays that a theme renders as a `<table>` or as nested `<ol>` lists. A
-minimal theme is provided; the admin theme is in admin-bundle / design-bundle.
+builds its **view contract**: plain arrays that a theme renders as a `<table>` or as nested `<ol>` lists. The
+bundle has no template: the list theme is in [austral/design-bundle](https://github.com/austral-project/design-bundle).
 
 list-bundle does not load the items: you give it the items (one page when paginated) and, optionally, a
 `Pagination`. Queries, filters, sections and titles belong to the code that uses the list (admin-bundle for
@@ -82,7 +82,8 @@ $view = $listViewBuilder->build($mapper, $items, $pagination); // austral.list.v
 ```
 
 ```twig
-{{ include('@AustralList/list/austral_list.html.twig', {list: view}) }}
+{# the list theme of austral/design-bundle #}
+{{ include('@AustralDesign/list/austral-list.html.twig', {list: view}) }}
 ```
 
 Count the items first: a requested page out of range is brought back to the first or the last page, and the
@@ -119,7 +120,7 @@ is used for every row.
 | `ImageColumn` | `image` | `alt` (string or `Closure(item)`), `width`, `height`, `default_template`; the value is the URL |
 | `TemplateColumn` | `template` | `template` (required) |
 | `ChoicesColumn` | `choices` | `choices` (required: `value => label` or `value => [label, picto, class, style]`), `url` (`callable(item, value)`), `granted` (bool or `Closure(item)`) |
-| `SwitchColumn` | `switch` | `on_value` (1), `off_value` (0), `url` (`callable(item, value)`), `granted`, `show_label`, `on_label` / `off_label` (`switch.value.{value}`), `title`, `summary`, `pictos`, `button_colors`, `background_colors` (`on` / `off`) |
+| `SwitchColumn` | `switch` | `on_value` (1), `off_value` (0), `url` (`callable(item, value)`), `granted`, `show_label`, `on_label` / `off_label` (`switch.value.{value}`), `title`, `summary`, `pictos`, `button_colors` (indicator), `background_colors` (background) (`on` / `off`, CSS variables `--form-toggle-*` of the toggle of design-bundle, as `SwitchField` of form-bundle) |
 
 A column of your own extends `Column`, sets `$widget` and overrides `buildVars()`; the theme renders it with
 the block `austral_list_cell_{widget}`, or as a value when the block does not exist.
@@ -177,22 +178,14 @@ list: name, layout, translation_domain, attr, empty_message, has_row_actions,
 `RowBuildEvent` (`ListEvents::ROW_BUILD`) gives the view of each row before it is added: a listener can change
 its class, attributes, cells or actions. The children of a row are built, and dispatched, before the row.
 
-## Theme
+## Rendering
 
-The minimal theme `@AustralList/list/austral_list.html.twig` renders the contract with escaped attributes.
-To change the markup, extend it and override the blocks you need (see `blocks.html.twig`), then include your
-theme instead:
+list-bundle builds the view only. It is rendered by the list theme of
+[austral/design-bundle](https://github.com/austral-project/design-bundle) (`@AustralDesign/list/austral-list.html.twig`,
+or the component `<twig:Austral:List list="{{ view }}"/>`), which escapes the attributes; to change the markup, extend
+this theme and override its blocks. Any theme that reads the contract above can render the view.
 
-```twig
-{# templates/list/theme.html.twig #}
-{% extends '@AustralList/list/austral_list.html.twig' %}
-
-{% block austral_list_cell_switch %}
-  {{ include('components/switch.html.twig', {checked: cell.vars.checked, urls: {on: cell.vars.on_url, off: cell.vars.off_url}}) }}
-{% endblock %}
-```
-
-Translation keys used by the theme: the labels, `list.empty`, `list.pagination.title`,
+Translation keys read by the theme: the labels, `list.empty`, `list.actions`, `list.pagination.title`,
 `list.pagination.previous`, `list.pagination.next`, `switch.value.{value}`.
 
 ## Documentation

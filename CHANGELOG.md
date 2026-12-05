@@ -23,9 +23,7 @@ sections, the titles and the filters move to the code that uses the list (admin-
   `visible`; `attr` accepts a closure of the item
 - Action options `granted` and `attr` accept a closure of the item; `ActionGroup` is hidden when none of its
   actions is granted
-- Minimal Twig theme `@AustralList/list/austral_list.html.twig` (layouts table and list, children, actions,
-  pagination), to extend in the application theme
-- Tests (columns, actions, mapper, factory, pagination, view builder, theme, container)
+- Tests (columns, actions, mapper, factory, pagination, view builder, container)
 
 ### Changed
 
@@ -37,6 +35,9 @@ sections, the titles and the filters move to the code that uses the list (admin-
 - URLs are given by closures instead of paths with `__placeholder__`
 - Actions are sorted numerically by position (`10` after `2`)
 - `SwitchValue` `heads` / `tails` become `off_value` / `on_value`
+- `SwitchColumn`: the colors are the CSS variables of the toggle of design-bundle, as `SwitchField` of form-bundle
+  (`--form-toggle-indicator-color[-checked]`, `--form-toggle-background-color[-checked]`), no longer
+  `--switch-button-color-*` / `--switch-fond-color-*`
 - The items can be any object or array, `EntityInterface` is no longer required
 - Explicit services: no autowiring, no autoconfiguration, private services and public aliases
 - The sources are in `src/`
@@ -53,6 +54,8 @@ sections, the titles and the filters move to the code that uses the list (admin-
 
 ### Removed
 
+- The Twig templates of the bundle: list-bundle builds the view, the list theme is in design-bundle
+  (`@AustralDesign/list/austral-list.html.twig`, component `Austral:List`)
 - `DataHydrate`, `DataHydrateORM`, `DataHydrateInterface`, `ListEvent` (`austral.event.list.filter`) and
   `ListSubscriber`: the code that uses the list loads the items
 - `Section`, `Row`, `MapperElement`, titles, sub-titles, `mapperType`, sortable options: moved to admin-bundle

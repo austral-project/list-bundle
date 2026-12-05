@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace Austral\ListBundle\Column;
 
 use Symfony\Component\OptionsResolver\Options;
@@ -103,24 +105,30 @@ class SwitchColumn extends Column
   }
 
   /**
-   * CSS custom properties of the colors, for the style attribute.
+   * CSS custom properties of the colors, for the style attribute: the variables of the theme of the toggle of
+   * design-bundle (--form-toggle-*), as SwitchField of form-bundle. button_colors: the indicator; background_colors:
+   * the background; "on" is the checked state (suffix -checked), "off" the other one.
    *
    * @return string|null
    */
   private function style(): ?string
   {
+    $variables = [
+      'button_colors' => ['on' => '--form-toggle-indicator-color-checked', 'off' => '--form-toggle-indicator-color'],
+      'background_colors' => ['on' => '--form-toggle-background-color-checked', 'off' => '--form-toggle-background-color'],
+    ];
     $styles = [];
-    foreach (['button_colors' => 'button', 'background_colors' => 'fond'] as $option => $prefix)
+    foreach ($variables as $option => $states)
     {
-      foreach (['on' => 'enabled', 'off' => 'disabled'] as $state => $suffix)
+      foreach ($states as $state => $variable)
       {
         if ($color = $this->options[$option][$state])
         {
-          $styles[] = "--switch-{$prefix}-color-{$suffix}:{$color};";
+          $styles[] = "{$variable}: {$color};";
         }
       }
     }
 
-    return $styles ? implode('', $styles) : null;
+    return $styles ? implode(' ', $styles) : null;
   }
 }
