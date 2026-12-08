@@ -137,6 +137,7 @@ previous one.
 | `label_parameters`, `translation_domain` | `[]`, `null` | `null`: the domain of the list |
 | `url` | `null` | string or `Closure(?item): ?string` |
 | `picto`, `class` | `null` | |
+| `theme`, `color` | `null` | Style (`solid`, `outline`, `ghost`...) and color (`primary`, `tertiary`...) of the button; `null`: chosen by the theme |
 | `attr` | `[]` | array or `Closure(?item): array` |
 | `granted` | `true` | bool or `Closure(?item): bool`; a refused action is not rendered |
 | `data_url` | `false` | Renders a `<button data-url="...">` instead of a link |

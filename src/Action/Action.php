@@ -53,6 +53,8 @@ class Action
       'url' => null,
       'picto' => null,
       'class' => null,
+      'theme' => null,
+      'color' => null,
       'attr' => [],
       'granted' => true,
       'data_url' => false,
@@ -64,6 +66,8 @@ class Action
       ->setAllowedTypes('url', ['null', 'string', \Closure::class])
       ->setAllowedTypes('picto', ['null', 'string'])
       ->setAllowedTypes('class', ['null', 'string'])
+      ->setAllowedTypes('theme', ['null', 'string'])
+      ->setAllowedTypes('color', ['null', 'string'])
       ->setAllowedTypes('attr', ['array', \Closure::class])
       ->setAllowedTypes('granted', ['bool', \Closure::class])
       ->setAllowedTypes('data_url', 'bool')
@@ -134,6 +138,8 @@ class Action
       'tag' => null === $url || $this->options['data_url'] ? 'button' : 'a',
       'picto' => $this->options['picto'],
       'class' => $this->options['class'],
+      'theme' => $this->options['theme'],
+      'color' => $this->options['color'],
       'attr' => $attr,
       'actions' => [],
     ];

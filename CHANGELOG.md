@@ -23,6 +23,8 @@ sections, the titles and the filters move to the code that uses the list (admin-
   `visible`; `attr` accepts a closure of the item
 - Action options `granted` and `attr` accept a closure of the item; `ActionGroup` is hidden when none of its
   actions is granted
+- Action options `theme` and `color` (`null` by default), given to the view: the style and the color of the
+  button (`theme` / `color` of `Austral:Button` in the list theme of design-bundle, which chooses them when `null`)
 - Tests (columns, actions, mapper, factory, pagination, view builder, container)
 
 ### Changed

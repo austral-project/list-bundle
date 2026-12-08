@@ -37,9 +37,25 @@ final class ActionTest extends TestCase
       'tag' => 'a',
       'picto' => 'austral-picto-plus',
       'class' => 'primary',
+      'theme' => null,
+      'color' => null,
       'attr' => [],
       'actions' => [],
     ], $view);
+  }
+
+  public function testTheThemeAndTheColorOfTheButton(): void
+  {
+    $view = new Action('export', ['url' => '/export', 'theme' => 'outline', 'color' => 'tertiary'])->buildView();
+
+    self::assertSame('outline', $view['theme'] ?? null);
+    self::assertSame('tertiary', $view['color'] ?? null);
+  }
+
+  public function testTheThemeIsAString(): void
+  {
+    $this->expectException(InvalidOptionsException::class);
+    new Action('export', ['theme' => true]);
   }
 
   public function testTheUrlAndTheAttributesOfAnItem(): void
