@@ -33,6 +33,7 @@ final class ListMapperTest extends TestCase
     self::assertSame(ListMapper::LAYOUT_TABLE, $mapper->getLayout());
     self::assertSame('list.empty', $mapper->getOption('empty_message'));
     self::assertSame(10, $mapper->getOption('max_depth'));
+    self::assertSame([], $mapper->getOption('body_attr'));
     self::assertNull($mapper->getOption('children'));
     self::assertSame([], $mapper->getColumns());
     self::assertSame([], $mapper->getActions());

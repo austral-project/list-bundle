@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace Austral\ListBundle\View;
 
 use Austral\ListBundle\Action\Action;
@@ -66,6 +68,7 @@ final class ListViewBuilder
       'layout' => $mapper->getLayout(),
       'translation_domain' => $mapper->getOption('translation_domain'),
       'attr' => $mapper->getOption('attr'),
+      'body_attr' => $mapper->getOption('body_attr'),
       'empty_message' => $mapper->getOption('empty_message'),
       'headers' => array_values(array_map(self::header(...), $columns)),
       'rows' => $rows,

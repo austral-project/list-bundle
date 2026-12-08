@@ -39,6 +39,8 @@ final class ActionTest extends TestCase
       'class' => 'primary',
       'theme' => null,
       'color' => null,
+      'is_internal' => true,
+      'target' => null,
       'attr' => [],
       'actions' => [],
     ], $view);
@@ -50,6 +52,20 @@ final class ActionTest extends TestCase
 
     self::assertSame('outline', $view['theme'] ?? null);
     self::assertSame('tertiary', $view['color'] ?? null);
+  }
+
+  public function testAnExternalLinkInANewTab(): void
+  {
+    $view = new Action('website', ['url' => 'https://austral.dev', 'is_internal' => false, 'target' => '_blank'])->buildView();
+
+    self::assertFalse($view['is_internal'] ?? null);
+    self::assertSame('_blank', $view['target'] ?? null);
+  }
+
+  public function testIsInternalIsABoolean(): void
+  {
+    $this->expectException(InvalidOptionsException::class);
+    new Action('website', ['is_internal' => 'no']);
   }
 
   public function testTheThemeIsAString(): void

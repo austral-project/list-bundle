@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace Austral\ListBundle\Mapper;
 
 use Austral\ListBundle\Action\Action;
@@ -25,6 +27,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  *  - layout: table (<table>) or list (<ol>/<li>, children rendered as nested lists)
  *  - translation_domain: domain of the labels, null for the default domain
  *  - attr: attributes of the list element
+ *  - body_attr: attributes of the element of the rows (<tbody>, or <ol> for the layout list), e.g. to make them sortable
  *  - empty_message: translation key displayed when there is no item, false for nothing
  *  - row_key: callable(item): string|int, the property "id" by default, the position otherwise
  *  - row_url: callable(item): ?string, makes the whole row a link (data-url)
@@ -86,6 +89,7 @@ final class ListMapper
       'layout' => self::LAYOUT_TABLE,
       'translation_domain' => null,
       'attr' => [],
+      'body_attr' => [],
       'empty_message' => 'list.empty',
       'row_key' => null,
       'row_url' => null,
@@ -97,6 +101,7 @@ final class ListMapper
     $resolver->setAllowedValues('layout', [self::LAYOUT_TABLE, self::LAYOUT_LIST])
       ->setAllowedTypes('translation_domain', ['null', 'string'])
       ->setAllowedTypes('attr', 'array')
+      ->setAllowedTypes('body_attr', 'array')
       ->setAllowedTypes('empty_message', ['string', 'bool'])
       ->setAllowedValues('empty_message', static fn (string|bool $value): bool => true !== $value)
       ->setAllowedTypes('row_key', ['null', 'callable'])

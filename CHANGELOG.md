@@ -17,12 +17,15 @@ sections, the titles and the filters move to the code that uses the list (admin-
   items and an optional `Pagination`; `values()` gives the displayed values of an item for an export
 - `RowBuildEvent` (`ListEvents::ROW_BUILD`) to change the view of a row
 - `Pagination`: page, number of items per page and total, with the URL of each page
+- `ListMapper` option `body_attr`: attributes of the element of the rows (`<tbody>`, `<ol>`), in the view
 - `ListMapper` options `layout` (`table` or `list`), `row_key`, `row_url`, `row_attr`, `row_class`,
   `children`, `max_depth`, `empty_message`, `attr`
 - Column options `property_path`, `format`, `header_class`, `header_attr`, `template`, `template_vars`,
   `visible`; `attr` accepts a closure of the item
 - Action options `granted` and `attr` accept a closure of the item; `ActionGroup` is hidden when none of its
   actions is granted
+- Action options `is_internal` (`true` by default: the link is loaded by the ReloadTrigger module of design-bundle;
+  `false`: a normal link) and `target` (`_blank`...), given to the view
 - Action options `theme` and `color` (`null` by default), given to the view: the style and the color of the
   button (`theme` / `color` of `Austral:Button` in the list theme of design-bundle, which chooses them when `null`)
 - Tests (columns, actions, mapper, factory, pagination, view builder, container)

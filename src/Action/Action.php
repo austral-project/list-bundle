@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace Austral\ListBundle\Action;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -55,6 +57,8 @@ class Action
       'class' => null,
       'theme' => null,
       'color' => null,
+      'is_internal' => true,
+      'target' => null,
       'attr' => [],
       'granted' => true,
       'data_url' => false,
@@ -68,6 +72,8 @@ class Action
       ->setAllowedTypes('class', ['null', 'string'])
       ->setAllowedTypes('theme', ['null', 'string'])
       ->setAllowedTypes('color', ['null', 'string'])
+      ->setAllowedTypes('is_internal', 'bool')
+      ->setAllowedTypes('target', ['null', 'string'])
       ->setAllowedTypes('attr', ['array', \Closure::class])
       ->setAllowedTypes('granted', ['bool', \Closure::class])
       ->setAllowedTypes('data_url', 'bool')
@@ -140,6 +146,8 @@ class Action
       'class' => $this->options['class'],
       'theme' => $this->options['theme'],
       'color' => $this->options['color'],
+      'is_internal' => $this->options['is_internal'],
+      'target' => $this->options['target'],
       'attr' => $attr,
       'actions' => [],
     ];

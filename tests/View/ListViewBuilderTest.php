@@ -42,7 +42,7 @@ final class ListViewBuilderTest extends TestCase
 
   public function testTheList(): void
   {
-    $mapper = new ListMapper('articles', ['translation_domain' => 'austral', 'attr' => ['data-a' => 'b']])
+    $mapper = new ListMapper('articles', ['translation_domain' => 'austral', 'attr' => ['data-a' => 'b'], 'body_attr' => ['data-sortable' => '']])
       ->add(new ValueColumn('title', ['size' => 'col--6', 'align' => 'left', 'header_class' => 'th', 'header_attr' => ['scope' => 'col'], 'label_parameters' => ['%n%' => 1]]))
       ->add(new ValueColumn('secret', ['visible' => false]))
       ->addAction(new Action('create', ['url' => '/create']), 10)
@@ -54,6 +54,7 @@ final class ListViewBuilderTest extends TestCase
     self::assertSame('table', $view['layout']);
     self::assertSame('austral', $view['translation_domain']);
     self::assertSame(['data-a' => 'b'], $view['attr']);
+    self::assertSame(['data-sortable' => ''], $view['body_attr'], 'The attributes of the element of the rows (tbody, ol).');
     self::assertSame('list.empty', $view['empty_message']);
     self::assertSame([[
       'name' => 'title',

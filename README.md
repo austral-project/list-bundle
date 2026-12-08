@@ -138,6 +138,8 @@ previous one.
 | `url` | `null` | string or `Closure(?item): ?string` |
 | `picto`, `class` | `null` | |
 | `theme`, `color` | `null` | Style (`solid`, `outline`, `ghost`...) and color (`primary`, `tertiary`...) of the button; `null`: chosen by the theme |
+| `is_internal` | `true` | `false`: a normal link (in a new tab without `target`) instead of a link loaded by the ReloadTrigger module of design-bundle |
+| `target` | `null` | Target of the link (`_blank`...); with a target, the link is not loaded by the ReloadTrigger module |
 | `attr` | `[]` | array or `Closure(?item): array` |
 | `granted` | `true` | bool or `Closure(?item): bool`; a refused action is not rendered |
 | `data_url` | `false` | Renders a `<button data-url="...">` instead of a link |
@@ -153,6 +155,7 @@ it has no URL.
 | `layout` | `table` | `table` or `list` |
 | `translation_domain` | `null` | Domain of the labels |
 | `attr` | `[]` | Attributes of the list element |
+| `body_attr` | `[]` | Attributes of the element of the rows (`<tbody>`, `<ol>` for the layout `list`), e.g. `data-sortable` |
 | `empty_message` | `list.empty` | Translation key, `false` for nothing |
 | `row_key` | `null` | `callable(item): string\|int`, the property `id` by default, the position otherwise |
 | `row_url` | `null` | `callable(item): ?string`: the row gets `data-url` and the class `has-link` |
@@ -165,13 +168,13 @@ The name of the list prefixes the DOM ids: `{list}-row-{key}` for a row, `{list}
 ## View contract
 
 ```text
-list: name, layout, translation_domain, attr, empty_message, has_row_actions,
+list: name, layout, translation_domain, attr, body_attr, empty_message, has_row_actions,
       headers[]:  name, widget, label, label_parameters, size, align, class, attr
       rows[]:     key, id, item, depth, class, attr, url, actions[], children[] (rows),
                   cells[]: name, widget, id, value, translate_value, class, size, align, attr,
                            template, template_vars, vars (widget variables)
       actions[]:  name, widget (action|group), label, label_parameters, translation_domain,
-                  url, tag (a|button), picto, class, attr, actions[]
+                  url, tag (a|button), picto, class, theme, color, is_internal, target, attr, actions[]
       pagination: null or page, per_page, total, nb_pages, first_url, previous_url, next_url, last_url,
                   pages[]: number, url, current
 ```
