@@ -94,7 +94,7 @@ new SwitchColumn('isEnabled', [
 
 | 3.1 | 4.0 |
 |---|---|
-| `Column\Action($keyname, $entitled, $path, $picto, $options)` | `new Action($name, ['label' => $entitled, 'url' => ..., 'picto' => $picto] + $options)` |
+| `Column\Action($keyname, $entitled, $path, $picto, $options)` | `new Action($name, ['label' => $entitled, 'url' => ..., 'picto' => $picto] + $options)` (`Austral\Contracts\Action\Action`) |
 | `Column\Actions` | `ActionGroup`, with `add()` |
 | `ListMapper::addColumnAction($action)` | `addRowAction($action, $position)` |
 | `ListMapper::addAction($action, $position)` | `addAction($action, $position)` (numeric sort) |
@@ -106,6 +106,36 @@ new SwitchColumn('isEnabled', [
 | row action `delete`: `data-remove-element` added | `'attr' => fn ($item) => ['data-remove-element' => '#...']` |
 
 The keynames `edit` and `delete` have no special behaviour anymore.
+
+`Action` and `ActionGroup` are in austral/contracts (`Austral\Contracts\Action\`), required by list-bundle.
+
+#### From an earlier 4.x-dev: `Austral\ListBundle\Action` moved to austral/contracts
+
+`Austral\ListBundle\Action\Action` and `Austral\ListBundle\Action\ActionGroup` are removed, without alias: they are
+`Austral\Contracts\Action\Action` and `Austral\Contracts\Action\ActionGroup`, with the same options and the same
+view.
+
+```diff
+- use Austral\ListBundle\Action\Action;
+- use Austral\ListBundle\Action\ActionGroup;
++ use Austral\Contracts\Action\Action;
++ use Austral\Contracts\Action\ActionGroup;
+```
+
+From the root of the project (PHP files of `src/` and `tests/`):
+
+```bash
+grep -rl --include='*.php' 'Austral\\ListBundle\\Action\\' src tests | xargs -r sed -i 's/Austral\\ListBundle\\Action\\/Austral\\Contracts\\Action\\/g'
+```
+
+A class name written in a string with doubled backslashes (`"Austral\\ListBundle\\Action\\Action"` in YAML or in
+PHP) is not changed by this command: change it by hand.
+
+> **Warning:** list-bundle, admin-bundle, email-bundle and log-bundle change together: admin-bundle, email-bundle and
+> log-bundle import `Austral\Contracts\Action\Action`. With this list-bundle and an admin-bundle, email-bundle or
+> log-bundle of before the move, PHP stops with `Class "Austral\ListBundle\Action\Action" not found` when a list of
+> the admin is built. The packages are published in this order: contracts; list-bundle, form-bundle and
+> design-bundle; admin-bundle; email-bundle and log-bundle. Update all the `austral/*` packages together.
 
 ### Sections, titles, data and filters
 

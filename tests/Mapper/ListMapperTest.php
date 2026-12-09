@@ -15,7 +15,7 @@ namespace Austral\ListBundle\Tests\Column;
 
 namespace Austral\ListBundle\Tests\Mapper;
 
-use Austral\ListBundle\Action\Action;
+use Austral\Contracts\Action\Action;
 use Austral\ListBundle\Column\ValueColumn;
 use Austral\ListBundle\Mapper\ListMapper;
 use PHPUnit\Framework\Attributes\DataProvider;

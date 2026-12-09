@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Austral\ListBundle\Mapper;
 
-use Austral\ListBundle\Action\Action;
+use Austral\Contracts\Action\Action;
 use Austral\ListBundle\Column\Column;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

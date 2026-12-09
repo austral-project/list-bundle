@@ -45,7 +45,7 @@ The bundle has no configuration.
 ### Describe the list
 
 ```php
-use Austral\ListBundle\Action\Action;
+use Austral\Contracts\Action\Action;
 use Austral\ListBundle\Column;
 use Austral\ListBundle\Mapper\ListMapper;
 
@@ -129,7 +129,8 @@ the block `austral_list_cell_{widget}`, or as a value when the block does not ex
 
 `addAction()` adds a global action (the item is `null`), `addRowAction()` an action of every row. Actions are
 sorted by their integer position, then by order of addition; an action with the same name replaces the
-previous one.
+previous one. `Action` and `ActionGroup` come from [austral/contracts](https://github.com/austral-project/contracts)
+(`Austral\Contracts\Action\`), shared with the forms of form-bundle and admin-bundle.
 
 | Option | Default | |
 |---|---|---|
@@ -138,8 +139,8 @@ previous one.
 | `url` | `null` | string or `Closure(?item): ?string` |
 | `picto`, `class` | `null` | |
 | `theme`, `color` | `null` | Style (`solid`, `outline`, `ghost`...) and color (`primary`, `tertiary`...) of the button; `null`: chosen by the theme |
-| `is_internal` | `true` | `false`: a normal link (in a new tab without `target`) instead of a link loaded by the ReloadTrigger module of design-bundle |
-| `target` | `null` | Target of the link (`_blank`...); with a target, the link is not loaded by the ReloadTrigger module |
+| `is_internal` | `true` | `false`: a normal link (in the same tab without `target`) instead of a link loaded by the ReloadTrigger module of design-bundle |
+| `target` | `null` | Target of the link; `_blank` opens a new tab and is never loaded by the ReloadTrigger module (`is_internal` is then ignored); another target (`_self`, `_top`...) keeps an internal link loaded by the ReloadTrigger module: a URL of another site needs `is_internal` false or `_blank` |
 | `attr` | `[]` | array or `Closure(?item): array` |
 | `granted` | `true` | bool or `Closure(?item): bool`; a refused action is not rendered |
 | `data_url` | `false` | Renders a `<button data-url="...">` instead of a link |

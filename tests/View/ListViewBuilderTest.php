@@ -15,7 +15,7 @@ namespace Austral\ListBundle\Tests\Column;
 
 namespace Austral\ListBundle\Tests\View;
 
-use Austral\ListBundle\Action\Action;
+use Austral\Contracts\Action\Action;
 use Austral\ListBundle\Column\DateColumn;
 use Austral\ListBundle\Column\SwitchColumn;
 use Austral\ListBundle\Column\ValueColumn;

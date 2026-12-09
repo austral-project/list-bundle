@@ -32,12 +32,15 @@ sections, the titles and the filters move to the code that uses the list (admin-
 
 ### Changed
 
+- **BREAKING** `Action` and `ActionGroup` are moved to austral/contracts: `Austral\ListBundle\Action\Action` and
+  `Austral\ListBundle\Action\ActionGroup` become `Austral\Contracts\Action\Action` and
+  `Austral\Contracts\Action\ActionGroup`, without alias (same options, same view); `austral/contracts` is required
 - **BREAKING** Every PHP file is in strict mode (`declare(strict_types=1)`): a scalar of the wrong type given to a method of the bundle (an `int` for a `string`, a numeric string for an `int`…) throws a `TypeError` instead of being converted
 - The list mapper is no longer a shared service: create one per list with the factory
 - Columns are renamed `ValueColumn`, `DateColumn`, `ImageColumn`, `TemplateColumn`, `ChoicesColumn`,
   `SwitchColumn`; they take `(name, options)` and hold no value
-- `Actions` is renamed `ActionGroup`, the actions are in the `Austral\ListBundle\Action` namespace and take
-  `(name, options)`
+- `Actions` is renamed `ActionGroup`, the actions are in the `Austral\Contracts\Action` namespace
+  (austral/contracts) and take `(name, options)`
 - URLs are given by closures instead of paths with `__placeholder__`
 - Actions are sorted numerically by position (`10` after `2`)
 - `SwitchValue` `heads` / `tails` become `off_value` / `on_value`
@@ -69,7 +72,7 @@ sections, the titles and the filters move to the code that uses the list (admin-
 - The `Languages` column: moved to admin-bundle
 - The pagination type `scroll`, never implemented
 - The constants `SIZE_*` and `COL_ALIGN_*` of `ListMapper`
-- The dependencies on `austral/contracts`, `austral/entity-bundle`, `austral/tools-bundle` and `symfony/routing`
+- The dependencies on `austral/entity-bundle`, `austral/tools-bundle` and `symfony/routing`
 
 ## [3.1.0] - 2022-09-17
 

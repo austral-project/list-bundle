@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Austral\ListBundle\View;
 
-use Austral\ListBundle\Action\Action;
+use Austral\Contracts\Action\Action;
 use Austral\ListBundle\Column\Column;
 use Austral\ListBundle\Event\ListEvents;
 use Austral\ListBundle\Event\RowBuildEvent;
