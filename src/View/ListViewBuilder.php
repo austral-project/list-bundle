@@ -60,7 +60,7 @@ final class ListViewBuilder
     $position = 0;
     foreach ($items as $item)
     {
-      $rows[] = $this->row($mapper, $columns, $rowActions, self::item($item), 0, (string) $position++, []);
+      $rows[] = $this->row($mapper, $columns, $rowActions, $this->item($item), 0, (string) $position++, []);
     }
 
     return [
@@ -70,9 +70,9 @@ final class ListViewBuilder
       'attr' => $mapper->getOption('attr'),
       'body_attr' => $mapper->getOption('body_attr'),
       'empty_message' => $mapper->getOption('empty_message'),
-      'headers' => array_values(array_map(self::header(...), $columns)),
+      'headers' => array_values(array_map($this->header(...), $columns)),
       'rows' => $rows,
-      'actions' => self::actions($mapper->getActions(), null),
+      'actions' => $this->actions($mapper->getActions(), null),
       'has_row_actions' => [] !== $rowActions,
       'pagination' => $pagination?->buildView(),
     ];
@@ -103,7 +103,7 @@ final class ListViewBuilder
    *
    * @return object|array<array-key, mixed>
    */
-  private static function item(mixed $item): object|array
+  private function item(mixed $item): object|array
   {
     if (!\is_object($item) && !\is_array($item))
     {
@@ -127,13 +127,13 @@ final class ListViewBuilder
   private function row(ListMapper $mapper, array $columns, array $rowActions, object|array $item, int $depth, string $fallbackKey, array $ancestors): array
   {
     $key = $this->key($mapper, $item) ?? $fallbackKey;
-    $domKey = self::domPart($key);
+    $domKey = $this->domPart($key);
     $listName = $mapper->getName();
 
     $cells = [];
     foreach ($columns as $name => $column)
     {
-      $cellId = "{$listName}-".self::domPart($name)."-{$domKey}";
+      $cellId = "{$listName}-".$this->domPart($name)."-{$domKey}";
       $value = $column->resolveValue($item, $this->propertyAccessor);
       $cells[] = [
         'name' => $name,
@@ -162,7 +162,7 @@ final class ListViewBuilder
       $position = 0;
       foreach ($childrenOption($item) ?? [] as $child)
       {
-        $child = self::item($child);
+        $child = $this->item($child);
         if (\is_object($child) && isset($ancestors[spl_object_id($child)]))
         {
           continue;
@@ -183,7 +183,7 @@ final class ListViewBuilder
       'attr' => null !== $rowAttr ? $rowAttr($item) : [],
       'url' => null !== $rowUrl ? $rowUrl($item) : null,
       'cells' => $cells,
-      'actions' => self::actions($rowActions, $item),
+      'actions' => $this->actions($rowActions, $item),
       'children' => $children,
     ];
 
@@ -201,7 +201,7 @@ final class ListViewBuilder
    *
    * @return string
    */
-  private static function domPart(string $value): string
+  private function domPart(string $value): string
   {
     return (string) preg_replace('/[^A-Za-z0-9_-]/', '_', $value);
   }
@@ -232,7 +232,7 @@ final class ListViewBuilder
    *
    * @return array<string, mixed>
    */
-  private static function header(Column $column): array
+  private function header(Column $column): array
   {
     return [
       'name' => $column->getName(),
@@ -252,7 +252,7 @@ final class ListViewBuilder
    *
    * @return list<array<string, mixed>>
    */
-  private static function actions(array $actions, object|array|null $item): array
+  private function actions(array $actions, object|array|null $item): array
   {
     $views = [];
     foreach ($actions as $action)

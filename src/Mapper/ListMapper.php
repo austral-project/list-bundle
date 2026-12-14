@@ -74,7 +74,7 @@ final class ListMapper
       throw new \InvalidArgumentException(\sprintf('The list name "%s" must start with a letter and contain only letters, digits, "_" and "-": it prefixes the DOM ids.', $name));
     }
     $resolver = new OptionsResolver();
-    self::configureOptions($resolver);
+    $this->configureOptions($resolver);
     $this->options = $resolver->resolve($options);
   }
 
@@ -83,7 +83,7 @@ final class ListMapper
    *
    * @return void
    */
-  private static function configureOptions(OptionsResolver $resolver): void
+  private function configureOptions(OptionsResolver $resolver): void
   {
     $resolver->setDefaults([
       'layout' => self::LAYOUT_TABLE,
@@ -154,7 +154,7 @@ final class ListMapper
   public function setOptions(array $options): self
   {
     $resolver = new OptionsResolver();
-    self::configureOptions($resolver);
+    $this->configureOptions($resolver);
     $this->options = $resolver->resolve(array_replace($this->options, $options));
 
     return $this;
@@ -313,7 +313,7 @@ final class ListMapper
    */
   public function getActions(): array
   {
-    return self::sorted($this->actions);
+    return $this->sorted($this->actions);
   }
 
   /**
@@ -359,7 +359,7 @@ final class ListMapper
    */
   public function getRowActions(): array
   {
-    return self::sorted($this->rowActions);
+    return $this->sorted($this->rowActions);
   }
 
   /**
@@ -369,7 +369,7 @@ final class ListMapper
    *
    * @return list<Action>
    */
-  private static function sorted(array $actions): array
+  private function sorted(array $actions): array
   {
     $actions = array_values($actions);
     usort($actions, static fn (array $a, array $b): int => $a['position'] <=> $b['position']);

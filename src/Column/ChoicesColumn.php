@@ -45,11 +45,11 @@ class ChoicesColumn extends Column
       ->setAllowedTypes('choices', 'array')
       ->setAllowedTypes('url', ['null', 'callable'])
       ->setAllowedTypes('granted', ['bool', \Closure::class])
-      ->setNormalizer('choices', static function (Options $options, array $choices): array {
+      ->setNormalizer('choices', function (Options $options, array $choices): array {
         $normalized = [];
         foreach ($choices as $value => $choice)
         {
-          $normalized[(string) $value] = self::normalizeChoice((string) $value, $choice);
+          $normalized[(string) $value] = $this->normalizeChoice((string) $value, $choice);
         }
 
         return $normalized;
@@ -62,7 +62,7 @@ class ChoicesColumn extends Column
    *
    * @return array{label: string, picto: ?string, class: ?string, style: ?string}
    */
-  private static function normalizeChoice(string $value, mixed $choice): array
+  private function normalizeChoice(string $value, mixed $choice): array
   {
     if (\is_string($choice))
     {
