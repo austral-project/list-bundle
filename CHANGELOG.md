@@ -28,6 +28,10 @@ sections, the titles and the filters move to the code that uses the list (admin-
   `false`: a normal link) and `target` (`_blank`...), given to the view
 - Action options `theme` and `color` (`null` by default), given to the view: the style and the color of the
   button (`theme` / `color` of `Austral:Button` in the list theme of design-bundle, which chooses them when `null`)
+- `ChoicesColumn`: keys `status` (the color of the choice: `success`, `warning`, `error`, `info` or `neutral`,
+  `ChoicesColumn::STATUSES`, the statuses of `Austral:Status` of design-bundle; `null` by default) and `confirm`
+  (`true`: a confirmation is asked before the value is changed to this choice; `false` by default) of a choice, given
+  to the view with the other keys of the choice
 - Tests (columns, actions, mapper, factory, pagination, view builder, container)
 
 ### Changed

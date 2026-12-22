@@ -119,7 +119,7 @@ is used for every row.
 | `DateColumn` | `date` | `date_format` (`Y-m-d`) |
 | `ImageColumn` | `image` | `alt` (string or `Closure(item)`), `width`, `height`, `default_template`; the value is the URL |
 | `TemplateColumn` | `template` | `template` (required) |
-| `ChoicesColumn` | `choices` | `choices` (required: `value => label` or `value => [label, picto, class, style]`), `url` (`callable(item, value)`), `granted` (bool or `Closure(item)`) |
+| `ChoicesColumn` | `choices` | `choices` (required: `value => label` or `value => [label, picto, class, style, status, confirm]`; `status`: the color of the choice, `success`, `warning`, `error`, `info` or `neutral` (`ChoicesColumn::STATUSES`, the statuses of `Austral:Status` of design-bundle), `null` by default; `confirm`: `true` asks for a confirmation before the value is changed to this choice, `false` by default), `url` (`callable(item, value)`), `granted` (bool or `Closure(item)`) |
 | `SwitchColumn` | `switch` | `on_value` (1), `off_value` (0), `url` (`callable(item, value)`), `granted`, `show_label`, `on_label` / `off_label` (`switch.value.{value}`), `title`, `summary`, `pictos`, `button_colors` (indicator), `background_colors` (background) (`on` / `off`, CSS variables `--form-toggle-*` of the toggle of design-bundle, as `SwitchField` of form-bundle) |
 
 A column of your own extends `Column`, sets `$widget` and overrides `buildVars()`; the theme renders it with

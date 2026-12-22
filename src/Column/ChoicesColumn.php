@@ -21,12 +21,21 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  * Austral Choices Column.
  *
  * Displays the label of the current value among the choices and, when granted, a link per choice to change
- * the value. A choice is a label or ['label' => string, 'picto' => ?string, 'class' => ?string, 'style' => ?string].
+ * the value. A choice is a label or ['label' => string, 'picto' => ?string, 'class' => ?string, 'style' => ?string,
+ * 'status' => ?string, 'confirm' => bool]: status is the color of the choice (one of STATUSES, the statuses of
+ * Austral:Status of design-bundle), confirm asks for a confirmation before the value is changed to this choice.
  *
  * @author Matthieu Beurel <matthieu@austral.dev>
  */
 class ChoicesColumn extends Column
 {
+  /**
+   * Statuses (colors) of a choice: those of Austral:Status of design-bundle.
+   *
+   * @var list<string>
+   */
+  public const array STATUSES = ['success', 'warning', 'error', 'info', 'neutral'];
+
   protected string $widget = 'choices';
 
   /**
@@ -60,7 +69,7 @@ class ChoicesColumn extends Column
    * @param string $value
    * @param mixed  $choice
    *
-   * @return array{label: string, picto: ?string, class: ?string, style: ?string}
+   * @return array{label: string, picto: ?string, class: ?string, style: ?string, status: ?string, confirm: bool}
    */
   private function normalizeChoice(string $value, mixed $choice): array
   {
@@ -72,10 +81,19 @@ class ChoicesColumn extends Column
     {
       throw new InvalidOptionsException(\sprintf('The choice "%s" must be a label or an array with a "label" key.', $value));
     }
-    $unknown = array_diff(array_keys($choice), ['label', 'picto', 'class', 'style']);
+    $unknown = array_diff(array_keys($choice), ['label', 'picto', 'class', 'style', 'status', 'confirm']);
     if ($unknown)
     {
-      throw new InvalidOptionsException(\sprintf('Unknown keys "%s" in the choice "%s": use label, picto, class or style.', implode('", "', $unknown), $value));
+      throw new InvalidOptionsException(\sprintf('Unknown keys "%s" in the choice "%s": use label, picto, class, style, status or confirm.', implode('", "', $unknown), $value));
+    }
+    $status = $choice['status'] ?? null;
+    if (null !== $status && !\in_array($status, self::STATUSES, true))
+    {
+      throw new InvalidOptionsException(\sprintf('The status of the choice "%s" must be null or one of "%s".', $value, implode('", "', self::STATUSES)));
+    }
+    if (!\is_bool($choice['confirm'] ?? false))
+    {
+      throw new InvalidOptionsException(\sprintf('The key "confirm" of the choice "%s" must be a boolean.', $value));
     }
 
     return [
@@ -83,6 +101,8 @@ class ChoicesColumn extends Column
       'picto' => $choice['picto'] ?? null,
       'class' => $choice['class'] ?? null,
       'style' => $choice['style'] ?? null,
+      'status' => $status,
+      'confirm' => $choice['confirm'] ?? false,
     ];
   }
 

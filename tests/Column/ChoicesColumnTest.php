@@ -34,8 +34,8 @@ final class ChoicesColumnTest extends TestCase
 
     self::assertSame('choices', $column->getWidget());
     self::assertSame([
-      'draft' => ['label' => 'choices.status.draft', 'picto' => null, 'class' => null, 'style' => null],
-      'published' => ['label' => 'choices.status.published', 'picto' => 'austral-picto-check', 'class' => null, 'style' => '--color:green'],
+      'draft' => ['label' => 'choices.status.draft', 'picto' => null, 'class' => null, 'style' => null, 'status' => null, 'confirm' => false],
+      'published' => ['label' => 'choices.status.published', 'picto' => 'austral-picto-check', 'class' => null, 'style' => '--color:green', 'status' => null, 'confirm' => false],
     ], $column->getOption('choices'));
   }
 
@@ -59,6 +59,37 @@ final class ChoicesColumnTest extends TestCase
     new ChoicesColumn('status', ['choices' => ['draft' => ['label' => 'a', 'entitled' => 'b']]]);
   }
 
+  public function testTheStatusAndTheConfirmationOfAChoice(): void
+  {
+    $column = new ChoicesColumn('status', [
+      'choices' => [
+        'draft' => ['label' => 'Draft', 'status' => 'warning'],
+        'published' => ['label' => 'Published', 'status' => 'success'],
+        'unpublished' => ['label' => 'Unpublished', 'status' => 'neutral', 'confirm' => true],
+      ],
+      'url' => static fn (Article $article, string $value): string => "/articles/{$article->id}/status/{$value}",
+    ]);
+
+    $vars = $column->buildVars(new Article(4), ArticleStatus::Draft, 'list-status-4');
+
+    self::assertSame(['warning', 'success', 'neutral'], array_column($vars['choices'], 'status'));
+    self::assertSame([false, false, true], array_column($vars['choices'], 'confirm'));
+  }
+
+  public function testAnUnknownStatusIsRefused(): void
+  {
+    $this->expectException(InvalidOptionsException::class);
+    $this->expectExceptionMessage('The status of the choice "draft" must be null or one of "success", "warning", "error", "info", "neutral".');
+    new ChoicesColumn('status', ['choices' => ['draft' => ['label' => 'Draft', 'status' => 'danger']]]);
+  }
+
+  public function testAConfirmationThatIsNotABooleanIsRefused(): void
+  {
+    $this->expectException(InvalidOptionsException::class);
+    $this->expectExceptionMessage('The key "confirm" of the choice "draft" must be a boolean.');
+    new ChoicesColumn('status', ['choices' => ['draft' => ['label' => 'Draft', 'confirm' => 'yes']]]);
+  }
+
   public function testTheVarsWithAnUrl(): void
   {
     $column = new ChoicesColumn('status', [
@@ -73,8 +104,8 @@ final class ChoicesColumnTest extends TestCase
     self::assertTrue($vars['granted']);
     self::assertSame('list-status-4', $vars['reload']);
     self::assertSame([
-      ['label' => 'Draft', 'picto' => null, 'class' => null, 'style' => null, 'value' => 'draft', 'current' => false, 'url' => '/articles/4/status/draft'],
-      ['label' => 'Published', 'picto' => null, 'class' => null, 'style' => null, 'value' => 'published', 'current' => true, 'url' => '/articles/4/status/published'],
+      ['label' => 'Draft', 'picto' => null, 'class' => null, 'style' => null, 'status' => null, 'confirm' => false, 'value' => 'draft', 'current' => false, 'url' => '/articles/4/status/draft'],
+      ['label' => 'Published', 'picto' => null, 'class' => null, 'style' => null, 'status' => null, 'confirm' => false, 'value' => 'published', 'current' => true, 'url' => '/articles/4/status/published'],
     ], $vars['choices']);
   }
 
