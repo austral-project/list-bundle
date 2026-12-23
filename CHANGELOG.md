@@ -54,6 +54,7 @@ sections, the titles and the filters move to the code that uses the list (admin-
 - The items can be any object or array, `EntityInterface` is no longer required
 - Explicit services: no autowiring, no autoconfiguration, private services and public aliases
 - The sources are in `src/`
+- Structure recommended by Symfony: `config/` at the root of the package (`AustralListBundle::getPath()`)
 
 ### Fixed
 
